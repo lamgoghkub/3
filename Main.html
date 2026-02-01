@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question For You | มีคำถามจะถามครับ</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;800&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="text-slate-800">
+
+    <!-- Canvas for Confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Application Structure Plan -->
+    <!--
+        1. Hero Section: Emotional Hook ("Something to tell you").
+        2. Data Analysis Section: Playful charts proving compatibility (The "Evidence").
+        3. Timeline/Memory Section: Key reasons why.
+        4. The Proposal: Interactive "Yes/No" buttons where "No" is difficult to click.
+        5. Celebration: Result state.
+    -->
+
+    <!-- Chosen Palette: Warm Neutrals & Romantic Pinks -->
+    <!-- Background: #fdf2f8 (Pink-50) | Text: #1e293b (Slate-800) | Primary: #ec4899 (Pink-500) | Secondary: #f472b6 (Pink-400) -->
+
+    <div class="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+
+        <!-- Navigation / Header -->
+        <nav class="flex justify-between items-center mb-12 animate-fade-in-down">
+            <div class="text-2xl font-bold text-pink-500">❤️ For You</div>
+            <div class="text-sm text-slate-500">Project: Love_Proposal_v1.0</div>
+        </nav>
+
+        <!-- Section 1: Introduction -->
+        <header class="text-center mb-16 pt-10">
+            <div class="text-6xl mb-4 heart-beat">💌</div>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 mb-4 tracking-tight">
+                Hey <span class="text-pink-600">You!</span> (เธอครับ...)
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                I've crunched the numbers, analyzed the data, and the results are undeniable. <br>
+                <span class="text-pink-500 font-semibold">ผมลองวิเคราะห์ข้อมูลดูแล้ว ผลลัพธ์มันชัดเจนมากเลย...</span>
+            </p>
+            <button id="btn-see-evidence" class="mt-8 px-8 py-3 bg-white border-2 border-pink-500 text-pink-500 font-bold rounded-full shadow-lg hover:bg-pink-50 transition transform hover:-translate-y-1">
+                See the Evidence (ดูหลักฐาน) 👇
+            </button>
+        </header>
+
+        <!-- Section 2: The Data (Charts) -->
+        <section id="data-section" class="mb-20 scroll-mt-10">
+            <div class="bg-white rounded-3xl shadow-xl p-8 border border-pink-100">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-slate-800 mb-2">The Analysis (ผลการวิเคราะห์)</h2>
+                    <p class="text-slate-500">Here is the scientific proof of our compatibility.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+                    <!-- Chart 1: Happiness Levels -->
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-xl font-bold text-slate-700 mb-4">My Happiness Levels (ระดับความสุขของผม)</h3>
+                        <div class="chart-container">
+                            <canvas id="happinessChart"></canvas>
+                        </div>
+                        <p class="mt-4 text-sm text-slate-500 text-center bg-pink-50 p-3 rounded-lg w-full">
+                            <strong>Insight:</strong> Drastic increase observed when you are around. <br>
+                            (กราฟพุ่งกระฉูดเวลาที่มีเธออยู่ด้วย)
+                        </p>
+                    </div>
+
+                    <!-- Chart 2: Brain Space Usage -->
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-xl font-bold text-slate-700 mb-4">What I Think About (สิ่งที่ผมคิดทั้งวัน)</h3>
+                        <div class="chart-container">
+                            <canvas id="brainSpaceChart"></canvas>
+                        </div>
+                        <p class="mt-4 text-sm text-slate-500 text-center bg-pink-50 p-3 rounded-lg w-full">
+                            <strong>Fact:</strong> You occupy 85% of my RAM. <br>
+                            (เธอใช้พื้นที่หน่วยความจำในสมองผมไป 85% แล้ว)
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Qualitative Findings (Checklist) -->
+        <section class="mb-20">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-slate-800">Key Findings (ข้อค้นพบสำคัญ)</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border-b-4 border-pink-400 transform transition hover:scale-105">
+                    <div class="text-4xl mb-4">🥰</div>
+                    <h3 class="font-bold text-lg mb-2">You're Cute</h3>
+                    <p class="text-slate-600 text-sm">Valid 100% of the time. No bugs found.<br>น่ารักตลอดเวลา ไม่มี error.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border-b-4 border-pink-400 transform transition hover:scale-105">
+                    <div class="text-4xl mb-4">🍟</div>
+                    <h3 class="font-bold text-lg mb-2">Great Foodie</h3>
+                    <p class="text-slate-600 text-sm">We both love eating. Perfect synergy.<br>ชอบกินเหมือนกัน เข้ากันได้ดีสุดๆ</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border-b-4 border-pink-400 transform transition hover:scale-105">
+                    <div class="text-4xl mb-4">✨</div>
+                    <h3 class="font-bold text-lg mb-2">Better Together</h3>
+                    <p class="text-slate-600 text-sm">Life is just more fun with you.<br>ชีวิตสนุกขึ้นเยอะเวลาที่มีเธอ</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: The Proposal (Interaction) -->
+        <section id="proposal-section" class="py-12">
+            <div class="bg-gradient-to-br from-pink-100 to-white rounded-3xl shadow-2xl p-8 md:p-12 text-center border border-pink-200 relative overflow-hidden">
+
+                <!-- Background decorative elements (CSS) -->
+                <div class="absolute top-0 left-0 w-24 h-24 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+                <div class="absolute top-0 right-0 w-24 h-24 bg-yellow-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+
+                <h2 class="text-3xl md:text-5xl font-extrabold text-slate-800 mb-6 relative z-10">
+                    So... I have a question <br>
+                    <span class="text-pink-600 text-2xl md:text-4xl">(สรุปแล้ว... มีเรื่องจะถาม)</span>
+                </h2>
+
+                <p class="text-xl text-slate-700 mb-12 relative z-10">
+                    Will you be my girlfriend? <br>
+                    <span class="font-semibold text-pink-500">เป็นแฟนกันนะครับ? 🌹</span>
+                </p>
+
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-6 relative z-10 h-32 sm:h-auto">
+                    <!-- YES Button -->
+                    <button id="btn-yes" class="px-10 py-4 bg-pink-500 text-white text-xl font-bold rounded-full shadow-lg transform transition hover:scale-110 hover:bg-pink-600 focus:outline-none ring-4 ring-pink-300 ring-opacity-50">
+                        Yes! (ตกลง) 💖
+                    </button>
+
+                    <!-- NO Button (The Trick) -->
+                    <button id="btn-no" class="btn-runaway px-10 py-4 bg-slate-200 text-slate-500 text-xl font-bold rounded-full shadow-inner hover:bg-slate-300 focus:outline-none transition-all duration-200 ease-out">
+                        No (ไม่อะ) 🤔
+                    </button>
+                </div>
+
+                <!-- Success Message (Hidden by default) -->
+                <div id="success-msg" class="hidden mt-8 animate-fade-in-up">
+                    <p class="text-2xl font-bold text-pink-600">Yay! Best decision ever! 🎉<br>เย้! ดีใจที่สุดในโลกเลย!</p>
+                    <p class="text-slate-500 mt-2">Screenshot this as a binding contract. 😜</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center mt-20 pb-8 text-slate-400 text-sm">
+            <p>Made with ❤️ & HTML by Me</p>
+        </footer>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+</body>
+</html>
